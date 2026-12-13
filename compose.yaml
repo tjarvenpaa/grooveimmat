@@ -1,0 +1,22 @@
+# Draft: verify .env, MongoDB, and reverse-proxy settings before deployment.
+services:
+  groove:
+    image: ${GROOVE_IMAGE:-grooveimmat-2026:1.0.0}
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "${GROOVE_BIND_ADDRESS:-127.0.0.1}:${GROOVE_PORT:-8080}:8080"
+    volumes:
+      - ./secrets:/run/secrets:ro
+      - groove-data-protection-keys:/var/lib/groove/keys
+  mongodb:
+    image: mongodb/mongodb-community-server:8.3-ubi9-slim
+    command: ["mongod", "--auth"]
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  groove-data-protection-keys:
+  mongo-data:

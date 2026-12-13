@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07131a">
+  <title>Äänestyksen yhteenveto | Grooveimmat 2026</title>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="app.js?v=3" defer></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <a class="brand" href="/">GROOVE<span>TV</span><small>JOULULAULUT 2026</small></a>
+      <div class="top-right"><span class="live-dot"></span> ÄÄNESTYSDATA <span class="page-number">/ 104</span></div>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">GROOVEIMMAT JOULULAULUT 2026 <span>✦</span> LEVYRAATI</p>
+      <h1>ÄÄNET<br><em>NÄKYVIIN.</em></h1>
+      <p class="lead">Konserttien kappaleet, pisteet ja yleisön äänet — kaikki yhdessä näkymässä.</p>
+      <div id="connection" class="connection" role="status" aria-live="polite">Yhdistetään…</div>
+      <p id="login" class="notice" hidden>Yhteenveto on vain hallintaan kirjautuneille. <a href="/Kirjaudu" target="_blank" rel="noopener">Kirjaudu hallintaan uudessa välilehdessä</a> ja palaa sitten tälle sivulle.</p>
+      <noscript><p class="notice">Yhteenveto tarvitsee JavaScriptin.</p></noscript>
+    </section>
+
+    <div id="dashboard" hidden>
+      <section aria-labelledby="overall-heading">
+        <div class="section-head"><div><p class="eyebrow">01 / KAIKKI KONSERTIT</p><h2 id="overall-heading">Yhteensä</h2></div><span class="section-number">01</span></div>
+        <div class="metrics">
+          <div class="metric"><span>ANNETTUA ÄÄNTÄ</span><strong id="total-votes">–</strong><small>kaikki kappaleäänet yhteensä</small></div>
+          <div class="metric accent"><span>ÄÄNTEN KESKIARVO</span><strong id="total-average">–</strong><small>asteikolla 1–10</small></div>
+          <div class="metric"><span>KONSERTTIA</span><strong id="concert-count">–</strong><small>mukana yhteenvetolaskennassa</small></div>
+        </div>
+        <p class="explanation">Keskiarvo lasketaan kaikista annetuista äänistä, ei kappalekohtaisten keskiarvojen keskiarvona. Äänten määrä ei tarkoita yksittäisten äänestäjien määrää.</p>
+        <h3>Kappaleet yli konserttien</h3>
+        <p class="explanation">Saman nimiset kappaleet yhdistetään kirjainkoosta riippumatta. Eri nimet näkyvät erikseen; nimeämättömät ”Kappale” ja ”Encore” -kohdat pidetään erillisinä.</p>
+        <div class="table-wrap"><table><thead><tr><th scope="col">Kappale</th><th scope="col">Ääniä</th><th scope="col">Keskiarvo / 10</th></tr></thead><tbody id="all-songs"></tbody></table></div>
+      </section>
+
+      <section class="concert-section" aria-labelledby="concert-heading">
+        <div class="section-head"><div><p class="eyebrow">02 / KONSERTIT</p><h2 id="concert-heading">Konsertit</h2></div><span class="section-number">02</span></div>
+        <div class="concert-toolbar"><p>Valitse konsertti ja tutustu sen kaikkiin setteihin.</p><label for="concert-select">KONSERTTI <select id="concert-select"></select></label></div>
+        <div id="concert-content"></div>
+      </section>
+    </div>
+    <footer><span>GROOVE FAMILY RY <b>✦</b> GROOVEIMMAT JOULULAULUT</span><a href="/Hallinta">TAKAISIN HALLINTAAN ↗</a></footer>
+  </main>
+</body>
+</html>

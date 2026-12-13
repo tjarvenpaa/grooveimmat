@@ -42,8 +42,12 @@ printf '%s' "$MONGO_URI" > secrets/Mongo__ConnectionString
 unset MONGO_URI
 
 # Aseta secret-tiedostojen käyttöoikeudet
+sudo chown 1654:1654 secrets
+sudo chmod 700 secrets
 sudo chown 1654:1654 secrets/*
 sudo chmod 400 secrets/*
+
+# compose.yaml mounttaa secrets-hakemiston vain luku -tilassa sovelluksen /run/secrets-polkuun
 
 # Käynnistä sovellus
 docker compose up -d --pull never
@@ -68,3 +72,5 @@ WebSocket-tuki käyttöön ja proxyn todellinen IP-osoite `.env`-tiedoston `GROO
 | `/Tulos` | 16:9-tulosgrafiikka |
 | `/Tulos/Pysty` | 9:16-tulosgrafiikka |
 | `/healthz` | Liveness-tarkistus |
+
+Erillisen konserttilähetyssivun ohjeet: [live/README.md](live/README.md).
